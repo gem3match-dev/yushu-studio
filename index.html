@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yushu Studio — Vertical AI drama production</title>
+<style>
+:root{--ink:#111;--dim:#666;--line:#e6e6e6;--bg:#fafaf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{padding:56px 0 32px;border-bottom:1px solid var(--line)}
+h1{font-size:30px;line-height:1.25;margin:0 0 10px;font-weight:600;letter-spacing:-.01em}
+.sub{color:var(--dim);font-size:16px;margin:0}
+.meta{margin-top:18px;font-size:14px;color:var(--dim)}
+.meta span{display:inline-block;margin-right:18px}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+   margin:0 0 22px;font-weight:600}
+.film{max-width:300px;margin:0 auto}
+.film video{width:100%;border-radius:6px;display:block;background:#000;box-shadow:0 8px 30px rgba(0,0,0,.14)}
+.cap{font-size:13px;color:var(--dim);margin-top:12px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.grid img{width:100%;border-radius:4px;display:block}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:210px;color:var(--dim)}
+td:last-child{font-variant-numeric:tabular-nums}
+ul{padding-left:20px;margin:0}
+li{margin-bottom:9px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+footer{padding:36px 0 64px;font-size:14px;color:var(--dim)}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid #ccc}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr;gap:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Yushu Studio</h1>
+  <p class="sub">Vertical AI drama, produced entirely on our own hardware in Sichuan, China.</p>
+  <div class="meta">
+    <span>Guangyuan, Sichuan, China (UTC+8)</span>
+    <span>Studio of 1 · 1× RTX 5060</span>
+  </div>
+</header>
+
+<section>
+  <h2>Sample work</h2>
+  <div class="film">
+    <video src="ep1_web.mp4" poster="img/still6.jpg" controls playsinline preload="metadata"></video>
+    <p class="cap">Episode 1, 47 s, English dub, burned-in subtitles.<br>
+    First pass of a 30-episode series. Character reference is locked across every shot.</p>
+  </div>
+  <div class="grid">
+    <img src="img/still2.jpg" alt="Episode still">
+    <img src="img/still4.jpg" alt="Episode still">
+    <img src="img/still6.jpg" alt="Episode still">
+    <img src="img/still7.jpg" alt="Episode still">
+  </div>
+</section>
+
+<section>
+  <h2>Output spec</h2>
+  <table>
+    <tr><td>Frame</td><td>1080 × 1920 vertical, 24 fps</td></tr>
+    <tr><td>Episode length</td><td>90–95 s (adjustable)</td></tr>
+    <tr><td>Season</td><td>30 episodes, ~46 min total</td></tr>
+    <tr><td>Dialogue</td><td>English, native-level delivery, 8 locked voice identities</td></tr>
+    <tr><td>Subtitles</td><td>Burned ASS, 2 lines max, word-level timing from the voice track</td></tr>
+    <tr><td>Score</td><td>Original, synthesised per episode, cue-locked to the beat sheet</td></tr>
+    <tr><td>Audio master</td><td>48 kHz stereo, −17 LUFS, −1.4 dBTP</td></tr>
+    <tr><td>Delivery</td><td>H.264 + separate SRT and ASS</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>How it is made</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Every shot is blocked in real 3D — camera position and aim in metres, focal length, head-cover ratio calculated rather than guessed.</li>
+        <li>Each shot is cut into 1–2 s beats; every beat gets a start-pose and an end-pose frame, so the model interpolates between two fixed images instead of drifting.</li>
+        <li>One reference portrait per character, used in every shot that character appears in.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Dialogue is generated first, then the video is driven by that audio, so mouth movement follows the actual words.</li>
+        <li>Per-word direction table: emotion, energy, pitch contour, stress, pre-pause. 1,180 frames per episode are specified individually.</li>
+        <li>Everything runs on one workstation. No API calls, no per-minute render cost.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>What we are looking for</h2>
+  <p style="margin-top:-6px">Co-production with a writing team that knows US and European audiences, or distribution of finished episodes. We handle production; we are not looking for funding.</p>
+</section>
+
+<footer>
+  Yushu Photography Studio (利州区鱼书摄影工作室) · Guangyuan, Sichuan, China<br>
+  <a href="mailto:longjiao1986@vip.qq.com">longjiao1986@vip.qq.com</a>
+</footer>
+
+</div>
+</body>
+</html>
